@@ -23,11 +23,11 @@ statCollection:setFlags({
 })
 ```
 
-For round based gamemodes, you can use `statCollection:submitRound(args)` to communicate to your customSchemas `submitRound(args)`. Just make sure it returns an array roughly looking like:
+For round based gamemodes, you can use `statCollection:submitRound(args)` to communicate to your customSchemas `submitRound(args)`. Just make sure it returns a table roughly looking like:
 ```Lua
 {
-    [79037155] = 1, //steamID32 = winner
-    [28755155] = 1, //[PlayerResource:GetSteamAccountID(i - 1)] = 1
+    [79037155] = 1, --steamID32 = winner
+    [28755155] = 1, --[PlayerResource:GetSteamAccountID(i - 1)] = 1
     [28090256] = 1,
     [68903670] = 0
 }
