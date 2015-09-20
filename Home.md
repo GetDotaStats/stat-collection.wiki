@@ -8,7 +8,8 @@ local statCollection = require("lib.statcollection")
 And first thing you need to do in your `Activate()` function is: (Note, this can only be run once)
 ```Lua
 statCollection:init({
-    modID = "XXXXXXXXXXXXXXXXXXX" --This would be your modID allocated by GetDotaStats
+    modIdentifier = "XXXXXXXXXXXXXXXXXXX", --This would be your modID allocated by GetDotaStats
+    customSchema = "none" -- the custom schema in use
 })
 ```
 
@@ -20,4 +21,14 @@ statCollection:setFlags({
     winCondition="kill50",
     crazyCouriers=true
 })
+```
+
+For round based gamemodes, you can use `statCollection:submitRound(args)` to communicate to your customSchemas `submitRound(args)`. Just make sure it returns an array roughly looking like:
+```Lua
+{
+    [79037155] = 1, //steamID32 = winner
+    [28755155] = 1, //[PlayerResource:GetSteamAccountID(i - 1)] = 1
+    [28090256] = 1,
+    [68903670] = 0
+}
 ```
